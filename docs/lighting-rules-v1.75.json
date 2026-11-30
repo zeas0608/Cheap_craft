@@ -1,0 +1,184 @@
+{
+  "version": "1.75",
+  "edition": "Bedrock prioritized; user supplied future values are retained, not all verified",
+  "engine": {
+    "range": [
+      0,
+      15
+    ],
+    "combine": "max",
+    "normalLoss": 1,
+    "waterLoss": 2,
+    "iceLoss": 2,
+    "opaqueTransmission": 0,
+    "clearNoon": 15,
+    "midnight": 4,
+    "weatherDeferred": {
+      "rainSnow": 12,
+      "thunderstorm": 10
+    }
+  },
+  "activeSources": [
+    {
+      "id": 55,
+      "name": "松明",
+      "level": 14
+    },
+    {
+      "id": 56,
+      "name": "魂の松明",
+      "level": 10
+    },
+    {
+      "id": 57,
+      "name": "レッドストーントーチ",
+      "level": 7,
+      "state": "always on until redstone implemented"
+    },
+    {
+      "id": 58,
+      "name": "グロウストーン",
+      "level": 15
+    },
+    {
+      "id": 59,
+      "name": "シーランタン",
+      "level": 15
+    },
+    {
+      "id": 60,
+      "name": "マグマブロック",
+      "level": 3
+    },
+    {
+      "id": 61,
+      "name": "泣く黒曜石",
+      "level": 10
+    },
+    {
+      "id": 52,
+      "name": "かまど",
+      "level": 13,
+      "state": "burn > 0, otherwise 0"
+    },
+    {
+      "id": 35,
+      "name": "レッドストーン鉱石",
+      "level": 9,
+      "state": "activated, otherwise 0"
+    }
+  ],
+  "futureSourcesUserSpec": {
+    "0": [
+      "ヒカリイカ（動的光源なし）"
+    ],
+    "1": [
+      "醸造台",
+      "茶色のキノコ",
+      "ドラゴンの卵",
+      "エンドポータルフレーム",
+      "起動スカルクセンサー"
+    ],
+    "2": [
+      "アメジストの芽（小）"
+    ],
+    "3": [
+      "ろうそく1本",
+      "リスポーンアンカー1"
+    ],
+    "4": [
+      "アメジストの芽（中）"
+    ],
+    "5": [
+      "アメジストの芽（大）"
+    ],
+    "6": [
+      "ろうそく2本",
+      "水中シーピクルス1",
+      "アメジストの塊"
+    ],
+    "7": [
+      "ヒカリゴケ",
+      "エンチャントテーブル",
+      "エンダーチェスト",
+      "起動スカルクカタリスト",
+      "リスポーンアンカー3"
+    ],
+    "9": [
+      "ろうそく3本",
+      "水中シーピクルス2"
+    ],
+    "10": [
+      "魂のランタン",
+      "魂の焚き火",
+      "リスポーンアンカー4"
+    ],
+    "11": [
+      "ネザーポータル"
+    ],
+    "12": [
+      "ろうそく4本",
+      "水中シーピクルス3"
+    ],
+    "13": [
+      "燃焼中の溶鉱炉",
+      "燃焼中の燻製器"
+    ],
+    "14": [
+      "銅の松明",
+      "エンドロッド",
+      "グロウベリー付き洞窟のツタ"
+    ],
+    "15": [
+      "ビーコン",
+      "焚き火",
+      "炎",
+      "フロッグライト",
+      "ジャック・オ・ランタン",
+      "ランタン",
+      "銅のランタン",
+      "溶岩",
+      "点灯レッドストーンランプ",
+      "水中シーピクルス4",
+      "開いたヒトミソウ",
+      "ライトブロック15"
+    ],
+    "copperBulb": [
+      15,
+      12,
+      8,
+      4
+    ],
+    "lightBlockRange": [
+      0,
+      15
+    ]
+  },
+  "environment": {
+    "implemented": {
+      "wheatMinimum": 9,
+      "saplingMinimum": 9,
+      "grassSourceMinimum": 9,
+      "grassDestinationMinimum": 4,
+      "grassCoveredDecayBelow": 4,
+      "passiveAnimalsMinimum": 7,
+      "iceMeltBlockLightMinimum": 11,
+      "iceFreezeBlockLightMaximum": 9
+    },
+    "deferredUserSpec": {
+      "hostile": "block 0; internal sky <=7; exact Bedrock per-species check",
+      "nether": "per-species, user proposed <=11",
+      "spawner": "per-type, user proposed <=11",
+      "slime": "slime chunk independent; swamp <=7 and moon",
+      "mushrooms": "<=12, exceptions to verify",
+      "snowLayerMeltBlockLightMinimum": 12,
+      "otherCropsMinimum": 9
+    }
+  },
+  "limits": [
+    "Future-source values from user are unverified until block implemented.",
+    "Torch floor placement only; wall placement pending.",
+    "No weather, hostile mobs, snow layers, or Nether yet.",
+    "Light rendering approximate; no full browser verification."
+  ]
+}
