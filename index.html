@@ -679,7 +679,7 @@ function floodLight(field){const bins=Array.from({length:16},()=>[]);for(let i=0
 function initLighting(){lightColumns.clear();lightCells.clear();directSky.fill(0);for(let x=0;x<W;x++)for(let z=0;z<D;z++)skyColumn(x,z);skyLight.set(directSky);for(let i=0;i<world.length;i++)blockLight[i]=emissionAt(i);floodLight(skyLight);floodLight(blockLight);lightReady=true;}
 function activateRedstone(x,y,z){if(!inside(x,y,z)||get(x,y,z)!==35)return;const i=ix(x,y,z);if(!redstoneGlow.has(i))invalidateLight(x,y,z,35,35);redstoneGlow.set(i,visualTime+4);}
 function updateRedstoneGlow(){const x=Math.floor(p.x),y=Math.floor(p.y-.03),z=Math.floor(p.z);activateRedstone(x,y,z);for(const [i,end] of redstoneGlow)if(end<=visualTime||world[i]!==35){redstoneGlow.delete(i);invalidateLight(...coords(i),35,35);}}
-function invalidateLight(x,y,z,oldId,newId){if(!inside(x,y,z))return;if(oldId===newId){lightCells.add(ix(x,y,z));return;}if(lightLoss(oldId)===lightLoss(newId)&&oldId!==6&&newId!==6&&!STATIC_EMISSION[oldId]&&!STATIC_EMISSION[newId]&&oldId!==FURNACE&&newId!==FURNACE)return;lightColumns.add(x+z*W);lightCells.add(ix(x,y,z));}
+function invalidateLight(x,y,z,oldId,newId){if(!inside(x,y,z))return;if(oldId===newId){lightCells.add(ix(x,y,z));return;}if(lightLoss(oldId)===lightLoss(newId)&&oldId!==6&&newId!==6&&!STATIC_EMISSION[oldId]&&!STATIC_EMISSION[newId]&&oldId!==FURNACE&&newId!==FURNACE&&oldId!==35&&newId!==35)return;lightColumns.add(x+z*W);lightCells.add(ix(x,y,z));}
 function syncLighting(){if(!lightReady){initLighting();return;}if(!lightColumns.size&&!lightCells.size)return;
  const queue=[],queued=new Uint8Array(world.length),affected=new Set();const push=i=>{if(!queued[i]){queued[i]=1;queue.push(i);}};const seed=i=>{push(i);lightNeighbors(i,push);};
  for(const c of lightColumns)skyColumn(c%W,Math.floor(c/W),seed);for(const i of lightCells)seed(i);lightColumns.clear();lightCells.clear();
@@ -688,6 +688,7 @@ function syncLighting(){if(!lightReady){initLighting();return;}if(!lightColumns.
 }
 function skyCap(t=worldTime){const sun=Math.sin(t*Math.PI*2);return Math.max(4,Math.min(15,Math.round(4+11*Math.max(0,Math.min(1,(sun+.16)/.5)))));}
 function lightAt(x,y,z){syncLighting();if(!inside(x,y,z))return {sky:y>=H?15:0,block:0};const i=ix(x,y,z);return {sky:skyLight[i],block:blockLight[i]};}
+function internalSkyAt(x,y,z){return Math.max(0,lightAt(x,y,z).sky-(15-skyCap()));}
 function blockLightAt(x,y,z){const l=lightAt(x,y,z);return Math.max(l.block,Math.max(0,l.sky-(15-skyCap())));}
 function grassLight(x,y,z){return blockLightAt(x,y,z);}
 function columnSky(x,y,z){syncLighting();return inside(x,y,z)?directSky[ix(x,y,z)]:y>=H?15:0;}
